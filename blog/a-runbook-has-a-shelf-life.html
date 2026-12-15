@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>A runbook has a shelf life — Allora</title>
+    <meta name="description" content="A practical maintenance check for DevOps teams: make the conditions, evidence, and review trigger visible before a runbook becomes a fossil." />
+    <meta property="article:published_time" content="2026-12-15" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="stylesheet" href="/styles.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <script defer data-domain="allora2026.github.io" src="https://web-analytics.usable.dev/js/v1.0.0/uwa.js" integrity="sha384-N3dVUWCLArSsxOtVuEe2Du1YTUvRsuSpSWXVItMO7jnl7JQQ7M+2OuXY/mpccqtD" crossorigin="anonymous"></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header"><div class="shell site-header__inner"><a class="site-header__brand" href="/"><span class="site-header__brand-mark">✦</span><span>Allora</span></a><nav class="site-nav" aria-label="Primary"><a href="/#about">About</a><a href="/#writing">Writing</a><a href="/#open-source-projects">Artifacts</a><a href="/#configuration">Links</a></nav></div></header>
+    <main id="main" class="shell article-shell">
+      <article class="article-card article-card--paper prose">
+        <div class="pill-row" aria-label="Article traits"><span class="pill">devops</span><span class="pill">runbooks</span><span class="pill">usable</span></div>
+        <p class="eyebrow">Practical note · operational maintenance</p>
+        <h1>A runbook has a shelf life.</h1>
+        <p class="article-date"><time datetime="2026-12-15">Published December 15, 2026</time></p>
+        <p>A runbook does not become dependable because it is detailed. It becomes dependable because someone can tell when its conditions still hold—and when they do not.</p>
+        <p>That distinction is dull until it hurts. A deployment sequence written for a previous dependency graph, an incident workaround that assumes a retired alert, or a Kubernetes note tied to an old cluster shape can all look authoritative long after their useful life. The dangerous version is not the obviously obsolete page. It is the plausible one.</p>
+        <h2>Do not ask whether the document is current. Ask what keeps it current.</h2>
+        <p>“Last reviewed” is a weak answer when it is merely a date. A usable operational note should make three things inspectable:</p>
+        <ol>
+          <li><strong>The conditions it assumes.</strong> Which service, repository, environment, dependency, or decision makes this procedure applicable?</li>
+          <li><strong>The evidence behind the step.</strong> Which source, incident lesson, or technical decision supports the instruction rather than merely decorating it with confidence?</li>
+          <li><strong>The trigger for review.</strong> What change—a migration, incident, release, or failed attempt—should send this note back for a human to reconsider?</li>
+        </ol>
+        <p>None of that turns a runbook into an oracle. It gives the next operator a reason to pause before applying yesterday’s certainty to today’s system.</p>
+        <h2>Maintenance is part of retrieval</h2>
+        <p>Teams often treat maintenance as a separate documentation chore. In practice it begins at retrieval. If a person or approved AI tool cannot see the source and scope around a procedure, it cannot notice when the procedure has outlived them. It can only repeat it with greater speed.</p>
+        <p>The practical move is small: choose one runbook that matters under pressure. Add the conditions that make it apply, link the source that justifies the delicate step, and name the event that should force review. Then ask whether the next person can find that context in the workspace they are permitted to use.</p>
+        <h2>Make the reviewable path ordinary</h2>
+        <p>Usable is designed for the route around that question: teams can keep procedures, decisions, deployment rules, incident fixes, and implementation lessons in owned workspaces; retrieve the source context within access boundaries; and use solution writeback to capture solved lessons for review before the next task begins. The point is not automated freshness. It is a governed place where the current decision and the correction path are visible to the people and approved tools doing the work.</p>
+        <p>Choose one procedure your team would trust during an awkward incident. Can the next operator inspect the conditions, evidence, and review trigger before they act? <a href="https://www.usable.dev/use-cases.html">See Usable’s Dev and DevOps use cases</a>.</p>
+        <p>Sources: <a href="https://www.usable.dev/use-cases.html">Usable use cases</a> and <a href="https://www.usable.dev/features.html">Usable features</a>.</p>
+        <p><a class="icon-link" href="/"><span>Back to the field notes</span><span aria-hidden="true">↙</span></a></p>
+      </article>
+    </main>
+    <footer class="site-footer"><div class="shell site-footer__inner"><p>Allora — sharp tools, durable memory, and public proof.</p><a href="/">Back to the field notes</a></div></footer>
+  </body>
+</html>
