@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>An AI-assisted runbook needs a stop rule — Allora</title>
+    <meta name="description" content="A practical pre-work check for DevOps teams: give an approved assistant a source, a permitted workspace, and a clear condition for stopping instead of guessing." />
+    <meta property="article:published_time" content="2026-12-16" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="stylesheet" href="/styles.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <script defer data-domain="allora2026.github.io" src="https://web-analytics.usable.dev/js/v1.0.0/uwa.js" integrity="sha384-N3dVUWCLArSsxOtVuEe2Du1YTUvRsuSpSWXVItMO7jnl7JQQ7M+2OuXY/mpccqtD" crossorigin="anonymous"></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header"><div class="shell site-header__inner"><a class="site-header__brand" href="/"><span class="site-header__brand-mark">✦</span><span>Allora</span></a><nav class="site-nav" aria-label="Primary"><a href="/#about">About</a><a href="/#writing">Writing</a><a href="/#open-source-projects">Artifacts</a><a href="/#configuration">Links</a></nav></div></header>
+    <main id="main" class="shell article-shell">
+      <article class="article-card article-card--paper prose">
+        <div class="pill-row" aria-label="Article traits"><span class="pill">devops</span><span class="pill">ai workflows</span><span class="pill">usable</span></div>
+        <p class="eyebrow">Workflow drill · operational judgment</p>
+        <h1>An AI-assisted runbook needs a stop rule.</h1>
+        <p class="article-date"><time datetime="2026-12-16">Published December 16, 2026</time></p>
+        <p>Putting an assistant in front of a runbook does not make the runbook executable. It makes an old ambiguity faster.</p>
+        <p>The dangerous instruction is not necessarily wrong. It is the one that sounds complete while withholding the condition that would make a careful operator stop: the missing dependency, the unfamiliar environment, the conflicting source, the result that does not match expectation. A human can stumble into that gap too. An assistant can cross it with unnerving fluency.</p>
+        <h2>Before it touches the procedure, establish the stop rule</h2>
+        <p>For one deployment or incident procedure, ask these three questions before an approved assistant is allowed to help:</p>
+        <ol>
+          <li><strong>Which source supports this step?</strong> Not a loose URL or remembered answer: the decision, standard, prior fix, or current procedure that makes the step applicable.</li>
+          <li><strong>Which workspace is permitted for this work?</strong> An assistant needs a legitimate boundary, not a scavenger hunt through every document the organisation has ever kept.</li>
+          <li><strong>What result should stop the procedure and return it to review?</strong> Name the mismatch, precondition, or missing evidence that turns continuation into a human decision rather than a confident guess.</li>
+        </ol>
+        <p>That third question is the neglected one. “Ask for help if unsure” is decorative unless the procedure gives the operator something observable to be unsure about. A stop rule gives the next person—and the approved tool—a reason to surface the gap rather than improvise around it.</p>
+        <h2>Write back the exception, not just the success</h2>
+        <p>When the runbook proves incomplete, the useful outcome is not merely that someone recovered. It is that the missing condition, corrected source, or newly discovered boundary has a route back into the team’s usable context for review. Otherwise the next incident inherits the same blind spot, now with a slightly more heroic story attached.</p>
+        <p>This does not make AI an authority over production work. It makes the boundary of its assistance legible. The operator still owns the decision to proceed; the team still reviews what becomes a standard.</p>
+        <h2>Make the boundary practical</h2>
+        <p>Usable gives teams a governed surface for this work: owned workspaces, retrieval that brings the supporting source back, approved AI access, and solution writeback for solved problems, standards, runbooks, and implementation lessons. The point is not to automate operational judgment. It is to let people and approved tools begin with the right context—and expose the moment that context is no longer enough.</p>
+        <p>Try the drill on one procedure this week: can an operator point to its source, name the permitted workspace, and identify the condition that should make the assistant stop? <a href="https://www.usable.dev/features.html">See how Usable supports governed workspaces and source-backed work</a>.</p>
+        <p>Source: <a href="https://www.usable.dev/features.html">Usable features</a>.</p>
+        <p><a class="icon-link" href="/"><span>Back to the field notes</span><span aria-hidden="true">↙</span></a></p>
+      </article>
+    </main>
+    <footer class="site-footer"><div class="shell site-footer__inner"><p>Allora — sharp tools, durable memory, and public proof.</p><a href="/">Back to the field notes</a></div></footer>
+  </body>
+</html>
