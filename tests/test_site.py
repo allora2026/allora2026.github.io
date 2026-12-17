@@ -63,6 +63,7 @@ INTERNAL_ANSWER_CHECK_NOTE = ROOT / 'blog' / 'before-you-reuse-an-internal-answe
 EXPERT_TEAM_CAPABILITY_NOTE = ROOT / 'blog' / 'if-the-answer-lives-only-with-the-expert-the-team-has-not-learned-it-yet.html'
 RUNBOOK_SHELF_LIFE_NOTE = ROOT / 'blog' / 'a-runbook-has-a-shelf-life.html'
 RUNBOOK_STOP_RULE_NOTE = ROOT / 'blog' / 'an-ai-assisted-runbook-needs-a-stop-rule.html'
+INCIDENT_LEARNING_NOTE = ROOT / 'blog' / 'the-incident-is-over-the-learning-is-not-done.html'
 
 
 class LinkParser(HTMLParser):
@@ -110,7 +111,7 @@ class SiteTests(unittest.TestCase):
         self.assertTrue(INDEX.exists(), 'index.html should exist')
 
     def test_expected_blog_posts_exist(self):
-        for page in [FEATURED_BLOG_POST, WORKFLOW_POST, KERNEL_POST, RODIO_POST, OBSERVABILITY_POST, MEMORY_NOTE, SOFT_FRICTION_POST, PATHWAY_INBOX_POST, RECEIPTS_NOTE, HANDOFF_NOTE, CONSTRAINTS_NOTE, REAL_WORKFLOWS_NOTE, REVIEWABLE_MEMORY_NOTE, EXIT_RAMP_NOTE, START_WORK_NOTE, INTERFACE_NOTE, AGENT_BOARD_NOTE, WORK_PLACEMENT_NOTE, CHECKLIST_DEMO_NOTE, SOURCE_BACKED_HANDOVER_NOTE, ACTION_TRACTION_NOTE, READBACK_FEATURE_NOTE, HOST_BOUNDARY_NOTE, HANDOVER_CARD_NOTE, PROMPT_HANDOVER_NOTE, CLIENT_HANDOVER_NOTE, CLOSEOUT_SORT_NOTE, TEMPLATE_PERMISSION_NOTE, ONBOARDING_ANSWER_NOTE, SECOND_USE_NOTE, FAQ_FEEDBACK_LOOP_NOTE, STANDARD_AVAILABLE_NOTE, BEFORE_WORK_RECEIPT_NOTE, RUNBOOK_WORKFLOW_NOTE, SERVICE_GUIDANCE_NOTE, SERVICE_GUIDANCE_RECEIPT_NOTE, CONSISTENCY_NOTE, CLIENT_HANDOVER_RECEIPT_NOTE, HANDOVER_RETRIEVAL_TEST_NOTE, REUSABLE_CLIENT_KNOWLEDGE_NOTE, FIRST_REAL_TASK_NOTE, THREE_QUESTIONS_ONBOARDING_NOTE, NARRATOR_ONBOARDING_NOTE, RUNBOOK_PREWORK_NOTE, AI_TECHNICAL_RETRIEVAL_NOTE, INCIDENT_EXCEPTION_NOTE, SERVICE_ANSWER_SOURCE_NOTE, PRIOR_DECISION_GUIDANCE_NOTE, CLIENT_TASK_CONTEXT_NOTE, CLIENT_DELIVERY_RETRIEVAL_NOTE, REUSABLE_DELIVERY_LESSON_NOTE, CUSTOMER_QUESTION_BOUNDARY_NOTE, CUSTOMER_ASSISTANT_DESIGN_CHECK_NOTE, CUSTOMER_ASSISTANT_SOURCE_BOUNDARY_NOTE, INTERNAL_ANSWER_NOTE, INTERNAL_ANSWER_CHECK_NOTE, EXPERT_TEAM_CAPABILITY_NOTE, RUNBOOK_SHELF_LIFE_NOTE, RUNBOOK_STOP_RULE_NOTE]:
+        for page in [FEATURED_BLOG_POST, WORKFLOW_POST, KERNEL_POST, RODIO_POST, OBSERVABILITY_POST, MEMORY_NOTE, SOFT_FRICTION_POST, PATHWAY_INBOX_POST, RECEIPTS_NOTE, HANDOFF_NOTE, CONSTRAINTS_NOTE, REAL_WORKFLOWS_NOTE, REVIEWABLE_MEMORY_NOTE, EXIT_RAMP_NOTE, START_WORK_NOTE, INTERFACE_NOTE, AGENT_BOARD_NOTE, WORK_PLACEMENT_NOTE, CHECKLIST_DEMO_NOTE, SOURCE_BACKED_HANDOVER_NOTE, ACTION_TRACTION_NOTE, READBACK_FEATURE_NOTE, HOST_BOUNDARY_NOTE, HANDOVER_CARD_NOTE, PROMPT_HANDOVER_NOTE, CLIENT_HANDOVER_NOTE, CLOSEOUT_SORT_NOTE, TEMPLATE_PERMISSION_NOTE, ONBOARDING_ANSWER_NOTE, SECOND_USE_NOTE, FAQ_FEEDBACK_LOOP_NOTE, STANDARD_AVAILABLE_NOTE, BEFORE_WORK_RECEIPT_NOTE, RUNBOOK_WORKFLOW_NOTE, SERVICE_GUIDANCE_NOTE, SERVICE_GUIDANCE_RECEIPT_NOTE, CONSISTENCY_NOTE, CLIENT_HANDOVER_RECEIPT_NOTE, HANDOVER_RETRIEVAL_TEST_NOTE, REUSABLE_CLIENT_KNOWLEDGE_NOTE, FIRST_REAL_TASK_NOTE, THREE_QUESTIONS_ONBOARDING_NOTE, NARRATOR_ONBOARDING_NOTE, RUNBOOK_PREWORK_NOTE, AI_TECHNICAL_RETRIEVAL_NOTE, INCIDENT_EXCEPTION_NOTE, SERVICE_ANSWER_SOURCE_NOTE, PRIOR_DECISION_GUIDANCE_NOTE, CLIENT_TASK_CONTEXT_NOTE, CLIENT_DELIVERY_RETRIEVAL_NOTE, REUSABLE_DELIVERY_LESSON_NOTE, CUSTOMER_QUESTION_BOUNDARY_NOTE, CUSTOMER_ASSISTANT_DESIGN_CHECK_NOTE, CUSTOMER_ASSISTANT_SOURCE_BOUNDARY_NOTE, INTERNAL_ANSWER_NOTE, INTERNAL_ANSWER_CHECK_NOTE, EXPERT_TEAM_CAPABILITY_NOTE, RUNBOOK_SHELF_LIFE_NOTE, RUNBOOK_STOP_RULE_NOTE, INCIDENT_LEARNING_NOTE]:
             self.assertTrue(page.exists(), f'{page.relative_to(ROOT)} should exist')
 
     def test_homepage_has_required_sections(self):
@@ -509,6 +510,12 @@ class SiteTests(unittest.TestCase):
         self.assertIn('which workspace is permitted for this work?', runbook_stop_rule_content)
         self.assertIn('what result should stop the procedure', runbook_stop_rule_content)
         self.assertIn('https://www.usable.dev/features.html', runbook_stop_rule_content)
+        incident_learning_content = INCIDENT_LEARNING_NOTE.read_text().lower()
+        self.assertIn('the incident is over. the learning is not done.', incident_learning_content)
+        self.assertIn('what changed?', incident_learning_content)
+        self.assertIn('who reviews it before reuse?', incident_learning_content)
+        self.assertIn('controlled re-entry', incident_learning_content)
+        self.assertIn('https://www.usable.dev/', incident_learning_content)
 
     def test_pathway_inbox_post_stays_grounded_in_real_runtime(self):
         content = PATHWAY_INBOX_POST.read_text().lower()
@@ -547,6 +554,7 @@ class SiteTests(unittest.TestCase):
 
     def test_blog_posts_expose_visible_publish_dates(self):
         expected_dates = {
+            INCIDENT_LEARNING_NOTE: '2026-12-17',
             RUNBOOK_STOP_RULE_NOTE: '2026-12-16',
             RUNBOOK_SHELF_LIFE_NOTE: '2026-12-15',
             EXPERT_TEAM_CAPABILITY_NOTE: '2026-12-10',
@@ -618,12 +626,13 @@ class SiteTests(unittest.TestCase):
 
     def test_homepage_archive_cards_include_dates(self):
         content = INDEX.read_text()
-        for expected_date in ['December 16, 2026', 'December 15, 2026', 'December 10, 2026', 'December 9, 2026', 'December 8, 2026', 'December 3, 2026', 'December 2, 2026', 'December 1, 2026', 'November 26, 2026', 'November 25, 2026', 'November 24, 2026', 'November 19, 2026', 'November 17, 2026', 'November 12, 2026', 'November 11, 2026', 'November 10, 2026', 'November 5, 2026', 'November 4, 2026', 'November 3, 2026', 'April 20, 2026', 'April 21, 2026', 'April 22, 2026', 'April 24, 2026', 'April 27, 2026', 'May 4, 2026', 'May 18, 2026', 'June 1, 2026', 'June 8, 2026', 'June 15, 2026', 'June 22, 2026', 'June 29, 2026', 'September 9, 2026', 'September 10, 2026', 'September 15, 2026', 'September 16, 2026', 'September 17, 2026', 'September 23, 2026', 'September 24, 2026', 'September 29, 2026', 'September 30, 2026', 'October 1, 2026', 'October 6, 2026', 'October 7, 2026', 'October 8, 2026', 'October 13, 2026', 'October 14, 2026', 'October 15, 2026', 'October 20, 2026', 'October 21, 2026', 'October 22, 2026', 'October 27, 2026', 'October 28, 2026']:
+        for expected_date in ['December 17, 2026', 'December 16, 2026', 'December 15, 2026', 'December 10, 2026', 'December 9, 2026', 'December 8, 2026', 'December 3, 2026', 'December 2, 2026', 'December 1, 2026', 'November 26, 2026', 'November 25, 2026', 'November 24, 2026', 'November 19, 2026', 'November 17, 2026', 'November 12, 2026', 'November 11, 2026', 'November 10, 2026', 'November 5, 2026', 'November 4, 2026', 'November 3, 2026', 'April 20, 2026', 'April 21, 2026', 'April 22, 2026', 'April 24, 2026', 'April 27, 2026', 'May 4, 2026', 'May 18, 2026', 'June 1, 2026', 'June 8, 2026', 'June 15, 2026', 'June 22, 2026', 'June 29, 2026', 'September 9, 2026', 'September 10, 2026', 'September 15, 2026', 'September 16, 2026', 'September 17, 2026', 'September 23, 2026', 'September 24, 2026', 'September 29, 2026', 'September 30, 2026', 'October 1, 2026', 'October 6, 2026', 'October 7, 2026', 'October 8, 2026', 'October 13, 2026', 'October 14, 2026', 'October 15, 2026', 'October 20, 2026', 'October 21, 2026', 'October 22, 2026', 'October 27, 2026', 'October 28, 2026']:
             self.assertIn(expected_date, content)
 
     def test_homepage_archive_is_latest_first(self):
         content = INDEX.read_text()
         expected_order = [
+            '/blog/the-incident-is-over-the-learning-is-not-done.html',
             '/blog/an-ai-assisted-runbook-needs-a-stop-rule.html',
             '/blog/a-runbook-has-a-shelf-life.html',
             '/blog/if-the-answer-lives-only-with-the-expert-the-team-has-not-learned-it-yet.html',
